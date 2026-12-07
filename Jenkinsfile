@@ -7,9 +7,22 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm install'
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                sh 'npm test'
             }
         }
 
@@ -31,7 +44,9 @@ pipeline {
                     passwordVariable: 'DOCKER_TOKEN'
                 )]) {
                     sh '''
-                        echo "$DOCKER_TOKEN" | docker login \
+                        set +x
+
+                        printf '%s' "$DOCKER_TOKEN" | docker login \
                           -u "$DOCKER_USER" --password-stdin
 
                         docker push "$IMAGE:$BUILD_NUMBER"
@@ -46,10 +61,16 @@ pipeline {
 
     post {
         success {
-            echo 'Student Management System image pushed successfully!'
+            echo 'SUCCESS: Student Management System pipeline completed!'
+            echo 'Docker image successfully pushed to Docker Hub.'
         }
+
         failure {
-            echo 'Pipeline failed. Check the console output.'
+            echo 'FAILED: Pipeline execution failed. Check Console Output.'
+        }
+
+        always {
+            echo 'Student Management System CI/CD pipeline finished.'
         }
     }
 }
