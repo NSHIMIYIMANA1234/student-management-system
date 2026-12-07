@@ -1,0 +1,24 @@
+:root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0}.topbar{background:#173b70;color:white;padding:25px max(5%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:25px}.brand p{margin:7px 0 0;color:#dce8f8;font-size:13px}.status{background:#ffffff1c;padding:9px 13px;border-radius:30px;font-size:12px;white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6ee7a0;margin-right:7px}
+.nav{background:white;border-bottom:1px solid #e5eaf1;padding:0 max(5%,calc((100% - 1120px)/2));display:flex;gap:5px;flex-wrap:wrap}
+.nav a{padding:15px 17px;text-decoration:none;color:#526176;font-size:13px;font-weight:bold;border-bottom:3px solid transparent}
+.nav a:hover,.nav a.active{color:#2364ad;border-bottom-color:#2364ad}
+.container{width:min(1120px,90%);margin:28px auto 50px}.page-heading{margin-bottom:22px}.page-heading h2{margin:0 0 7px;font-size:23px}.page-heading p{margin:0;color:#718096;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:22px}.card,.panel{background:white;border:1px solid #e5eaf1;border-radius:13px;box-shadow:0 5px 18px #1d35570a}
+.card{padding:20px}.card .label{font-size:11px;letter-spacing:1px;color:#718096;font-weight:bold}.card .number{font-size:30px;color:#173b70;font-weight:bold;margin:10px 0 0}
+.panel{padding:23px;margin-bottom:20px}.panel h3{margin:0 0 7px;font-size:18px}.muted{color:#718096;font-size:13px;margin:0 0 18px}
+form{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:13px;align-items:end}
+label{display:grid;gap:8px;font-size:12px;font-weight:bold;color:#475569}
+input,select{width:100%;padding:12px;border:1px solid #d8e0eb;border-radius:8px;font:inherit;font-size:13px;background:white}
+input:focus,select:focus{outline:2px solid #b7d2fa;border-color:#477fc7}
+button,.button{display:inline-block;border:0;border-radius:8px;padding:12px 16px;background:#2364ad;color:white;font-weight:bold;cursor:pointer;text-decoration:none;font-size:13px}
+button:hover,.button:hover{background:#174d8b}.button.secondary{background:#eaf1fb;color:#23558f}.delete-btn{background:#fff0f0;color:#bd3030;padding:8px 11px}.delete-btn:hover{background:#ffe0e0}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:#f8fafc}
+th,td{padding:14px 12px;border-bottom:1px solid #edf0f5}td:first-child{color:#64748b}
+.message{min-height:16px;color:#18764a;font-size:13px;margin:12px 0 0}.empty{color:#718096;text-align:center;padding:20px;font-size:13px}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.course-card{background:white;border:1px solid #e5eaf1;border-radius:12px;padding:20px}.course-card .course-icon{font-size:25px}.course-card h3{margin:12px 0 7px;font-size:16px}.course-card p{color:#718096;font-size:13px;line-height:1.5;margin:0}
+footer{text-align:center;color:#8290a3;font-size:12px;padding:20px}
+@media(max-width:800px){form{grid-template-columns:1fr 1fr}.cards,.course-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){form,.cards,.course-grid{grid-template-columns:1fr}.panel{padding:17px}.nav a{padding:13px 10px}}
