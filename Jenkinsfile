@@ -7,8 +7,9 @@ pipeline {
     }
 
     environment {
-        IMAGE = 'student-management-system'
+        IMAGE = 'nshimiyimana1/student-management-system'
     }
+
     stages {
 
         stage('Checkout') {
@@ -39,27 +40,27 @@ pipeline {
             }
         }
 
-        // stage('Push to Docker Hub') {
-        //     steps {
-        //         withCredentials([usernamePassword(
-        //             credentialsId: 'dockerhub-creds-new',
-        //             usernameVariable: 'DOCKER_USER',
-        //             passwordVariable: 'DOCKER_TOKEN'
-        //         )]) {
-        //             sh '''
-        //                 set +x
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds-new',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_TOKEN'
+                )]) {
+                    sh '''
+                        set +x
 
-        //                 printf '%s' "$DOCKER_TOKEN" | docker login \
-        //                   -u "$DOCKER_USER" --password-stdin
+                        printf '%s' "$DOCKER_TOKEN" | docker login \
+                          -u "$DOCKER_USER" --password-stdin
 
-        //                 docker push "$IMAGE:$BUILD_NUMBER"
-        //                 docker push "$IMAGE:latest"
+                        docker push "$IMAGE:$BUILD_NUMBER"
+                        docker push "$IMAGE:latest"
 
-        //                 docker logout
-        //             '''
-        //         }
-        //     }
-        // }
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 
     post {
