@@ -1,5 +1,4 @@
-
-pipeline {
+﻿pipeline {
     agent any
 
     tools {
@@ -8,6 +7,7 @@ pipeline {
 
     environment {
         IMAGE = 'nshimiyimana1/student-management-system'
+        KUBECONFIG = '/var/jenkins_home/kube/config'
     }
 
     stages {
@@ -61,12 +61,52 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                withCredentials([string(
+                    credentialsId: 'k8s-deployer-token',
+                    variable: 'K8S_TOKEN'
+                )]) {
+                    sh '''
+                        set +x
+
+                        kubectl config set-cluster docker-desktop \
+                          --server=https://host.docker.internal:50546 \
+                          --certificate-authority=/var/jenkins_home/kube/ca.crt \
+                          --embed-certs=true
+
+                        kubectl config set-credentials jenkins-deployer \
+                          --token="$K8S_TOKEN"
+
+                        kubectl config set-context jenkins-deployer-context \
+                          --cluster=docker-desktop \
+                          --user=jenkins-deployer \
+                          --namespace=default
+
+                        kubectl config use-context jenkins-deployer-context
+
+                        echo "Deploying new Student Management System image..."
+
+                        kubectl set image \
+                          deployment/student-management-deployment \
+                          student-management="$IMAGE:$BUILD_NUMBER"
+
+                        kubectl rollout status \
+                          deployment/student-management-deployment \
+                          --timeout=180s
+
+                        kubectl get pods
+                        kubectl get deployment student-management-deployment
+                    '''
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'SUCCESS: Student Management System pipeline completed!'
-            echo 'Docker image successfully pushed to Docker Hub.'
+            echo 'SUCCESS: Student Management System built, tested, pushed and deployed!'
         }
 
         failure {
