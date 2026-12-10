@@ -1,15 +1,89 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard | Student Management</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Student Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header class="topbar"><div class="brand"><h1>Student Management System</h1><p>Simple school administration dashboard</p></div><span class="status"><span class="dot"></span> System online</span></header>
-<nav class="nav"><a class="active" href="/">Dashboards</a><a href="/students.html">Students</a><a href="/add-student.html">Register Student</a><a href="/courses.html">Courses</a></nav>
+
+<header class="topbar">
+    <div class="brand">
+        <h1>Student Management System</h1>
+        <p>Simple school administration dashboard</p>
+    </div>
+    <span class="status"><span class="dot"></span> System online</span>
+</header>
+
+<nav class="nav">
+    <a class="active" href="/">Dashboards</a>
+    <a href="/students.html">Students</a>
+    <a href="/add-student.html">Register Student</a>
+    <a href="/courses.html">Courses</a>
+</nav>
+
 <main class="container">
-  <div class="page-heading"><h2>Dashboard</h2><p>Overview of student records and school activities.</p></div>
-  <section class="cards">
-    <div class="card"><div class="label">TOTAL STUDENTS</div><p class="number" id="student-count">—</p></div>
-    <div class="card"><div class="label">AVAILABLE COURSES</div><p class="number">3</p></div>
-    <div class="card"><div class="label">SYSTEM STATUS</div><p class="number" style="font-size:22px;color:#16834c">Online</p></div>
-  </section>
-  <section class="panel"><h3>Welcome</h3><p class="muted">Use this system to register students, view their records and see the courses offered.</p><a class="button" href="/add-student.html">Register a student</a> <a class="button secondary" href="/students.html">View students</a></section>
-  <section class="panel"><h3>Recently registered students</h3><p class="muted">The latest student records in the system.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Course</th></tr></thead><tbody id="recent-list"></tbody></table></div><p id="empty-state" class="empty" hidden>No student records found.</p></section>
-</main><footer>Student Management System · DevOps individual project</footer><script src="dashboard.js"></script></body></html>
+
+    <div class="page-heading">
+        <h2>Dashboard</h2>
+        <p>Overview of student records and school activities.</p>
+
+        <p style="color: #16834c; font-weight: bold;">
+            Latest Update: Successfully deployed through Jenkins CI/CD Pipeline!
+        </p>
+    </div>
+
+    <section class="cards">
+        <div class="card">
+            <div class="label">TOTAL STUDENTS</div>
+            <p class="number" id="student-count">—</p>
+        </div>
+
+        <div class="card">
+            <div class="label">AVAILABLE COURSES</div>
+            <p class="number">3</p>
+        </div>
+
+        <div class="card">
+            <div class="label">SYSTEM STATUS</div>
+            <p class="number" style="font-size:22px;color:#16834c">Online</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h3>Welcome</h3>
+        <p class="muted">
+            Use this system to register students, view their records and see the courses offered.
+        </p>
+        <a class="button" href="/add-student.html">Register a student</a>
+        <a class="button secondary" href="/students.html">View students</a>
+    </section>
+
+    <section class="panel">
+        <h3>Recently registered students</h3>
+        <p class="muted">The latest student records in the system.</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                    </tr>
+                </thead>
+                <tbody id="recent-list"></tbody>
+            </table>
+        </div>
+
+        <p id="empty-state" class="empty" hidden>No student records found.</p>
+    </section>
+
+</main>
+
+<footer>Student Management System · DevOps individual project</footer>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
