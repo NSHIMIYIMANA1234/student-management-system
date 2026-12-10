@@ -72,9 +72,10 @@ pipeline {
                         set +x
 
                         kubectl config set-cluster docker-desktop \
-                          --server=https://host.docker.internal:50546 \
-                          --certificate-authority=/var/jenkins_home/kube/ca.crt \
-                          --embed-certs=true
+  --server=https://host.docker.internal:50546 \
+  --tls-server-name=desktop-control-plane \
+  --certificate-authority=/var/jenkins_home/kube/ca.crt \
+  --embed-certs=true
 
                         kubectl config set-credentials jenkins-deployer \
                           --token="$K8S_TOKEN"
